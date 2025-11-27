@@ -1,0 +1,161 @@
+/* assets/css/board.css */
+body {
+    overflow: hidden; /* Evita scroll en toda la pagina */
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.board-canvas {
+    flex-grow: 1;
+    position: relative;
+    overflow-x: auto; /* Scroll horizontal para las listas */
+    overflow-y: hidden;
+    background-color: #0079bf; /* Color de fondo del tablero */
+    padding: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Estilo de las Listas (Columnas) */
+.list {
+    background-color: #ebecf0;
+    width: 272px;
+    min-width: 272px;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.list-header {
+    padding: 10px 12px;
+    font-weight: 600;
+    color: #172b4d;
+    cursor: pointer;
+}
+
+/* Área de las tarjetas (donde hacemos drop) */
+.list-cards {
+    flex: 1 1 auto;
+    overflow-y: auto; /* Scroll vertical dentro de la lista */
+    padding: 0 8px 8px 8px;
+    min-height: 10px; /* Necesario para poder soltar en listas vacías */
+}
+
+/* Estilo de la Tarjeta individual */
+.card {
+    background-color: #fff;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(9,30,66,.25);
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    color: #172b4d;
+}
+
+.card:hover {
+    background-color: #f4f5f7;
+}
+
+/* Estilo visual mientras arrastramos (SortableJS class) */
+.sortable-ghost {
+    background: #e2e4e9;
+    opacity: 0.5;
+}
+
+/* Botones y Formularios */
+.add-card-btn {
+    margin: 8px;
+    color: #5e6c84;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 3px;
+}
+.add-card-btn:hover { background-color: rgba(9,30,66,.08); }
+
+.add-list-wrapper {
+    min-width: 272px;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    padding: 8px;
+    transition: background 0.1s;
+}
+.btn-add-list {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-weight: bold;
+}
+.list-form input { width: 100%; padding: 6px; margin-bottom: 5px; }
+.hidden { display: none; }
+/* Botón del Navbar */
+.btn-menu {
+    background: rgba(255,255,255,0.3);
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+.btn-menu:hover { background: rgba(255,255,255,0.4); }
+.btn-menu i { margin-right: 5px; }
+
+/* Menú Lateral Deslizante */
+.board-menu {
+    position: fixed;
+    top: 44px; /* Debajo del navbar */
+    right: 0;
+    bottom: 0;
+    width: 340px;
+    background-color: #f4f5f7;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+    transform: translateX(100%); /* Oculto por defecto (fuera de pantalla) */
+    transition: transform 0.3s ease-in-out;
+    z-index: 900;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.board-menu.open {
+    transform: translateX(0); /* Visible */
+}
+
+.board-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #172b4d;
+}
+.board-menu-header h3 { margin: 0; font-size: 16px; text-align: center; flex-grow: 1; }
+.close-menu-icon { cursor: pointer; font-size: 20px; color: #42526e; }
+
+/* Grid de Colores */
+.bg-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+.bg-swatch {
+    height: 96px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.bg-swatch:hover {
+    filter: brightness(0.9);
+    transform: scale(1.02);
+}
+.menu-section h4 {
+    color: #5e6c84;
+    margin-bottom: 8px;
+}

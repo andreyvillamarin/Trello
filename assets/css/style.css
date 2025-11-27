@@ -1,0 +1,484 @@
+/* assets/css/style.css */
+:root {
+    --primary: #0079bf;
+    --bg: #f4f5f7;
+    --card-bg: #ffffff;
+    --dark: #172b4d;
+    --text: #42526e;
+    --spacing: 8px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #fafbfc;
+    margin: 0;
+    color: var(--dark);
+}
+
+.navbar {
+    background-color: var(--primary);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: bold;
+}
+
+.container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Grid de Tableros */
+.boards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.board-card {
+    background-color: var(--primary);
+    color: white;
+    padding: 16px;
+    border-radius: 4px;
+    height: 100px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.board-card:hover {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+.create-board {
+    background-color: #f0f2f5;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed #dfe1e6;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.hidden { display: none; }
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+/* --- ESTILOS DEL MODAL DE TARJETA --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.64); /* Fondo oscuro transparente */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.card-modal {
+    background-color: #f4f5f7;
+    width: 768px;
+    margin-top: 48px;
+    margin-bottom: 48px;
+    border-radius: 2px;
+    padding: 20px;
+    position: relative;
+    min-height: 300px;
+}
+
+/* Cabecera del Modal */
+.modal-header {
+    display: flex;
+    margin-bottom: 24px;
+    position: relative;
+}
+.modal-icon {
+    margin-right: 12px;
+    margin-top: 4px;
+    color: #42526e;
+    font-size: 20px;
+}
+.modal-title-container { width: 100%; }
+
+.mod-card-title {
+    width: 95%;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    border: none;
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 3px;
+    color: #172b4d;
+    margin: -4px -8px;
+}
+.mod-card-title:focus {
+    background-color: white;
+    box-shadow: inset 0 0 0 2px #0079bf;
+}
+
+.in-list-text {
+    font-size: 14px;
+    color: #5e6c84;
+    margin-top: 4px;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 0; right: 0;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #42526e;
+}
+.close-modal-btn:hover { color: #172b4d; }
+
+/* Cuerpo del Modal (Grid) */
+.modal-body {
+    display: flex;
+    gap: 30px;
+}
+.main-col { flex-grow: 1; }
+.sidebar-col { width: 168px; flex-shrink: 0; }
+
+/* Secci贸n Descripci贸n */
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.section-header i { font-size: 20px; margin-right: 12px; color: #42526e; }
+.section-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: #172b4d; }
+
+textarea#cardDescriptionInput {
+    width: 100%;
+    min-height: 108px;
+    background: #eaecf0; /* Gris claro cuando no tiene foco */
+    border: none;
+    border-radius: 3px;
+    padding: 8px 12px;
+    resize: none;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+textarea#cardDescriptionInput:focus {
+    background: white;
+    box-shadow: inset 0 0 0 2px #0079bf;
+    min-height: 150px;
+}
+
+.btn-primary {
+    margin-top: 10px;
+    background-color: #0079bf;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    font-weight: 400;
+}
+
+/* Sidebar (Botones laterales) */
+.sidebar-section h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5e6c84;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+.sidebar-btn {
+    background-color: #eaecf0;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    color: #172b4d;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.sidebar-btn i { margin-right: 8px; }
+.sidebar-btn:hover { background-color: #dfe1e6; }
+/* --- ETIQUETAS (LABELS) --- */
+
+/* En la vista de lista (miniatura) */
+.card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.card-label {
+    width: 40px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #dfe1e6; /* Default */
+    transition: width 0.2s;
+}
+.card-label:hover {
+    filter: brightness(0.9);
+    width: 46px; /* Efecto visual sutil */
+}
+
+/* Colores Trello Standard (Clases de utilidad) */
+.label-green  { background-color: #61bd4f; }
+.label-yellow { background-color: #f2d600; }
+.label-orange { background-color: #ff9f1a; }
+.label-red    { background-color: #eb5a46; }
+.label-purple { background-color: #c377e0; }
+.label-blue   { background-color: #0079bf; }
+
+/* En el Modal (Selector de etiquetas) */
+.label-picker-popover {
+    position: absolute;
+    background: white;
+    border: 1px solid #dfe1e6;
+    box-shadow: 0 8px 16px -4px rgba(9,30,66,0.25);
+    border-radius: 3px;
+    width: 250px;
+    padding: 10px;
+    z-index: 2000;
+    right: 0; /* Se alinea a la derecha del botón */
+}
+
+.label-option {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+.label-color-bar {
+    flex-grow: 1;
+    height: 32px;
+    border-radius: 3px;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+}
+.label-option:hover .label-color-bar {
+    opacity: 0.8;
+    box-shadow: -8px 0 rgba(0,0,0,0.1) inset; /* Sombra interna estilo Trello */
+}
+.label-check {
+    color: #42526e;
+    width: 20px;
+}
+/* --- CHECKLISTS --- */
+
+.checklist-module {
+    margin-top: 24px;
+}
+
+.checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.checklist-title {
+    display: flex;
+    align-items: center;
+}
+.checklist-title h3 {
+    margin: 0; font-size: 16px; font-weight: 600; color: #172b4d;
+}
+.checklist-title i {
+    font-size: 20px; margin-right: 12px; color: #42526e;
+}
+
+.btn-delete-checklist {
+    background: #eaecf0;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+.btn-delete-checklist:hover { background: #dfe1e6; }
+
+/* Barra de Progreso */
+.progress-bar-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.progress-percent {
+    font-size: 11px;
+    color: #5e6c84;
+    width: 32px;
+}
+.progress-track {
+    flex-grow: 1;
+    height: 6px;
+    background: #eaecf0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: #5ba4cf;
+    width: 0%;
+    transition: width 0.2s, background 0.2s;
+}
+.progress-fill.complete { background: #61bd4f; } /* Verde cuando está al 100% */
+
+/* Items */
+.checklist-item {
+    display: flex;
+    align-items: flex-start; /* Alineación superior por si el texto es largo */
+    margin-bottom: 6px;
+    padding: 4px 0;
+}
+.checklist-item:hover {
+    background-color: rgba(9,30,66,0.04);
+}
+
+.item-checkbox {
+    width: 16px; height: 16px;
+    margin-right: 12px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+.item-text {
+    flex-grow: 1;
+    cursor: pointer;
+    font-size: 14px;
+    color: #172b4d;
+}
+.item-text.completed {
+    text-decoration: line-through;
+    color: #5e6c84;
+}
+
+/* Formulario nuevo item */
+.new-item-form {
+    margin-left: 28px; /* Indentado para alinearse con el texto */
+    margin-top: 8px;
+}
+.btn-add-item {
+    background: #eaecf0;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+/* --- ACTIVIDAD Y COMENTARIOS --- */
+
+.activity-section {
+    margin-top: 32px;
+}
+
+.new-comment-wrapper {
+    display: flex;
+    margin-bottom: 24px;
+}
+
+.user-avatar {
+    width: 32px; height: 32px;
+    background-color: #dfe1e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #172b4d;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.comment-box {
+    flex-grow: 1;
+}
+.comment-box textarea {
+    width: 100%;
+    border: 1px solid #dfe1e6; /* Borde suave */
+    border-radius: 3px;
+    padding: 8px 12px;
+    min-height: 40px; /* Altura inicial pequeña */
+    resize: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.comment-box textarea:focus {
+    min-height: 80px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    outline: none;
+    border-color: #0079bf;
+}
+
+/* Lista de items de actividad */
+.activity-item {
+    display: flex;
+    margin-bottom: 16px;
+}
+.activity-content {
+    margin-left: 0;
+    flex-grow: 1;
+}
+.activity-meta {
+    margin-bottom: 4px;
+}
+.user-name {
+    font-weight: 700;
+    color: #172b4d;
+    margin-right: 8px;
+}
+.date-text {
+    font-size: 12px;
+    color: #5e6c84;
+}
+.comment-text-bubble {
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(9,30,66,.15);
+    color: #172b4d;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.delete-comment-link {
+    font-size: 11px;
+    color: #5e6c84;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: 8px;
+}
