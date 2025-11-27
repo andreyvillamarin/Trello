@@ -18,6 +18,14 @@ body {
     gap: 12px;
 }
 
+/* Container for lists - Makes them horizontal */
+.lists-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    height: 100%;
+}
+
 /* Estilo de las Listas (Columnas) */
 .list {
     background-color: #ebecf0;
